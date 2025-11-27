@@ -1,0 +1,15 @@
+{
+  "name": "ppchat-token-floating-widget",
+  "version": "0.1.0",
+  "description": "PPCHAT Token 配额悬浮窗（Electron 桌面插件）",
+  "author": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "devDependencies": {
+    "electron": "30.5.1",
+    "electron-packager": "^17.1.2"
+  }
+}

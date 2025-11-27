@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ppchat-Token 桌面查询助手</title>
+    <!-- 引入通用中文 Web 字体，避免缺字 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <!-- ECharts CDN，用于趋势图 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="window">
+        <header class="window-header">
+            <div class="drag-region">
+                <span class="logo">PP</span>
+                <span class="title">ppchat-Token 桌面查询助手</span>
+            </div>
+            <div class="actions">
+                <button id="refreshBtn" title="手动刷新">↻</button>
+                <button id="topBtn" title="切换置顶">📌</button>
+                <button id="hideBtn" title="隐藏窗口">✕</button>
+            </div>
+        </header>
+
+        <section class="form">
+            <label for="tokenKey">Token Key</label>
+            <div class="input-row token-row">
+                <input id="tokenKey" placeholder="粘贴 token key（以 sk- 开头）" autocomplete="off">
+                <div class="token-actions">
+                    <button id="toggleMaskBtn" type="button" class="ghost-btn">显示</button>
+                    <button id="saveBtn" type="button">保存并刷新</button>
+                </div>
+            </div>
+            <div class="meta-row">
+                <label>自动刷新</label>
+                <select id="intervalSelect">
+                    <option value="30">30 秒</option>
+                    <option value="60" selected>60 秒</option>
+                    <option value="120">2 分钟</option>
+                    <option value="0">关闭</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="statusBar" class="status info">等待查询...</section>
+
+        <div class="content-row">
+            <div class="info-col">
+                <section id="card" class="card hidden">
+                    <div class="grid top-grid">
+                        <div class="cell">
+                            <div class="label">Token 名称</div>
+                            <div class="value" id="tokenName">--</div>
+                        </div>
+                        <div class="cell">
+                            <div class="label">套餐类型</div>
+                            <div class="value" id="planName">--</div>
+                        </div>
+                        <div class="cell">
+                            <div class="label">到期时间</div>
+                            <div class="value" id="expiry">--</div>
+                        </div>
+                    </div>
+                    <div class="grid metrics-grid">
+                        <div class="cell">
+                            <div class="label">剩余配额</div>
+                            <div class="metric" id="remain">--</div>
+                        </div>
+                        <div class="cell">
+                            <div class="label">当天已用配额</div>
+                            <div class="metric" id="usedToday">--</div>
+                        </div>
+                        <div class="cell">
+                            <div class="label">当天增加配额</div>
+                            <div class="metric" id="addedToday">--</div>
+                        </div>
+                        <div class="cell">
+                            <div class="label">今日已用次数</div>
+                            <div class="metric" id="usageCount">--</div>
+                        </div>
+                        <div class="cell">
+                            <div class="label">今日 Opus 使用</div>
+                            <div class="metric" id="opusUsage">--</div>
+                        </div>
+                        <div class="cell">
+                            <div class="label">今日大 TOKEN 请求</div>
+                            <div class="metric" id="bigToken">--</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="chart-col">
+                <section id="chartsCard" class="card hidden">
+                    <div class="chart-header">
+                        <div class="chart-title">用量趋势</div>
+                        <div class="chart-subtitle">近 24 小时</div>
+                    </div>
+                    <div class="chart-box">
+                        <div class="chart-label">按小时</div>
+                        <div id="hourlyChart" class="chart"></div>
+                    </div>
+                    <div id="chartError" class="chart-error hidden"></div>
+                </section>
+            </div>
+        </div>
+
+        <section id="errorBox" class="error hidden"></section>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ppchat-Token 余量</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mini.css">
+</head>
+<body>
+  <div class="mini-window" id="miniRoot">
+    <div class="grip" id="miniGrip"></div>
+    <div class="mini-header">
+      <span class="mini-title">剩余配额</span>
+      <span id="miniStatus" class="mini-status" title="余量状态">加载中...</span>
+    </div>
+    <div class="mini-bar">
+      <div id="miniProgress" class="mini-progress"></div>
+      <div class="mini-text">
+        <span class="mini-label">剩余</span>
+        <span id="miniPercent">--%</span>
+        <span id="miniRemain">--</span>
+      </div>
+    </div>
+  </div>
+  <script src="mini-renderer.js"></script>
+</body>
+</html>
